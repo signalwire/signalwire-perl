@@ -46,6 +46,16 @@ jobs:
       - name: Checkout Perl SDK
         uses: actions/checkout@v7
 
+      - name: CI read App token
+        id: ci_read
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23liMXBU0JKr2Yxqcj
+          private-key: ${{ secrets.CI_READ_APP_KEY }}
+          owner: signalwire
+          repositories: porting-sdk
+
       - name: Checkout porting-sdk (tooling)
         uses: actions/checkout@v7
         with:
@@ -56,7 +66,7 @@ jobs:
           ref: ${{ vars.PORTING_SDK_REF || 'main' }}
           path: porting-sdk
           fetch-depth: 1
-          token: ${{ secrets.PORTING_SDK_TOKEN }}
+          token: ${{ steps.ci_read.outputs.token }}
 
       - name: Setup Perl
         uses: shogo82148/actions-setup-perl@v1
