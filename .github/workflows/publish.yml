@@ -22,6 +22,16 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
 
+      - name: CI read App token
+        id: ci_read
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23liMXBU0JKr2Yxqcj
+          private-key: ${{ secrets.CI_READ_APP_KEY }}
+          owner: signalwire
+          repositories: porting-sdk
+
       - name: Checkout porting-sdk (mock_relay + mock_signalwire test harnesses)
         uses: actions/checkout@v7
         with:
@@ -32,7 +42,7 @@ jobs:
           ref: main
           path: porting-sdk
           fetch-depth: 1
-          token: ${{ secrets.PORTING_SDK_TOKEN }}
+          token: ${{ steps.ci_read.outputs.token }}
 
       - name: Setup Perl
         uses: shogo82148/actions-setup-perl@v1
